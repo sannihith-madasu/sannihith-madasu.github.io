@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sannihith Madasu</title>
+<meta name="claude:search" content="Personal portfolio of an electronics and communication engineering student, laid out like a sheet from an engineering drawing set. It opens with a large name, a line-drawn robot that waves hello and follows the cursor with its eyes, and a drawing title block of study details on grid paper, then a datasheet-style results table, a list of projects with detail pages, experience, leadership roles, skills and contact links. Blue ink on white paper, or a blueprint in dark mode, with red-pen links.">
+<meta name="description" content="Sannihith Madasu, ECE student at SNIST Hyderabad, looking for internships in AI/ML, robotics and embedded systems. Winner of Atomic Hack India 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="index.html">Sannihith Madasu</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#skills">Skills</a>
+      <a href="resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--rule) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: end }
+.hero h1 { font-size: clamp(44px, 8vw, 92px); line-height: 0.98; letter-spacing: -1.5px; margin: 0 0 28px }
+.hero p { font-size: 18px; max-width: 46ch }
+.hero .look { font-weight: 700; margin-top: 4px }
+.hero .btns { margin-top: 32px }
+.hero .tb { background: var(--bg); font-size: 15px }
+.hero .tb { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.hero .tb div:nth-child(3n) { border-right: 1px solid var(--ink) }
+.hero .tb div:nth-child(2n) { border-right: 0 }
+.hero .tb div:nth-last-child(-n+3) { border-bottom: 1px solid var(--ink) }
+.hero .tb div:nth-last-child(-n+2) { border-bottom: 0 }
+.hero .tb .full { grid-column: 1 / -1; border-right: 0 }
+@media (max-width: 900px) { .hero { padding: 48px 0 40px } .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px } }
+.side { display: grid; gap: 16px; justify-items: center }
+.side .tb { width: 100% }
+.bot { all: unset; cursor: pointer; width: min(100%, 420px); display: block }
+.bot:focus-visible { outline: 2px solid var(--red); outline-offset: 6px }
+#arm { transform-box: view-box; transform-origin: 258px 206px; transform: rotate(112deg); transition: transform .5s cubic-bezier(.3,1.4,.5,1) }
+#fore { transform-box: view-box; transform-origin: 298px 172px }
+#head { transform-box: view-box; transform-origin: 200px 180px }
+#eyes { transform-box: view-box; transform-origin: 200px 128px }
+#say { transition: opacity .2s }
+.waving #arm { transform: rotate(0deg) }
+.waving #fore { animation: wave .45s ease-in-out .35s 4 alternate }
+.waving #say { opacity: 1 }
+.waving #flat { display: none } .waving #smile { display: inline }
+@keyframes wave { from { transform: rotate(-22deg) } to { transform: rotate(22deg) } }
+#led { animation: led 2.4s steps(1) infinite }
+@keyframes led { 50% { opacity: .25 } }
+.blink #eyes { transform: scaleY(.1) }
+@media (max-width: 900px) { .bot { width: min(100%, 280px) } }
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Sannihith<br>Madasu</h1>
+      <p>I'm an electronics and communication engineering student in Hyderabad. I like the point where software meets hardware: getting machine-learning models to run on small devices, writing firmware for sensors and radios, and simulating the systems they plug into.</p>
+      <p class="look">Looking for internships in AI/ML, robotics and embedded systems.</p>
+      <div class="btns">
+        <a class="btn main" href="resume.pdf">Resume (PDF)</a>
+        <a class="btn" href="https://github.com/sannihith-madasu">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/sannihithmadasu/">LinkedIn</a>
+        <a class="btn" href="mailto:sannihithmadasu@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="side">
+    <button class="bot" id="bot" type="button" aria-label="Robot drawing. Click to make it wave hello.">
+      <svg class="dwg" viewBox="0 0 400 350" aria-hidden="true">
+        <path class="thin" d="M40 330h320"/>
+        <g id="say" opacity="0">
+          <path class="ln" style="fill:var(--bg)" d="M292 40h70v34h-44l-12 12v-12h-14z"/>
+          <text x="306" y="64" style="font-size:18px;font-weight:700">Hi!</text>
+        </g>
+        <!-- tracks -->
+        <rect class="ln" style="fill:var(--bg)" x="118" y="290" width="164" height="38" rx="19"/>
+        <circle class="thin" cx="140" cy="309" r="10"/><circle class="thin" cx="170" cy="309" r="10"/><circle class="thin" cx="200" cy="309" r="10"/><circle class="thin" cx="230" cy="309" r="10"/><circle class="thin" cx="260" cy="309" r="10"/>
+        <!-- left arm, resting -->
+        <path class="ln" d="M142 206l-30 40 4 36"/>
+        <circle class="dot" cx="112" cy="246" r="4"/>
+        <path class="ln" d="M106 282q10 10 20 0"/>
+        <!-- right arm, waves from the shoulder; the forearm swings at the elbow -->
+        <g id="arm">
+          <path class="ln" d="M258 206l40-34"/>
+          <circle class="dot" cx="298" cy="172" r="4"/>
+          <g id="fore">
+            <path class="ln" d="M298 172l10-44"/>
+            <path class="ln" d="M298 122l10 6 10-6"/>
+          </g>
+        </g>
+        <!-- body -->
+        <rect class="ln" style="fill:var(--bg)" x="140" y="188" width="120" height="102"/>
+        <rect class="thin" x="160" y="208" width="80" height="32"/>
+        <circle class="dot" cx="176" cy="224" r="4"/><circle class="dot" cx="194" cy="224" r="4"/>
+        <circle cx="212" cy="224" r="4" style="fill:var(--red)"/>
+        <path class="thin" d="M160 258h80M160 270h52"/>
+        <rect class="ln" style="fill:var(--bg)" x="190" y="170" width="20" height="18"/>
+        <!-- head turns a little toward the cursor -->
+        <g id="head">
+          <path class="ln" d="M200 92V64"/>
+          <circle id="led" cx="200" cy="58" r="6" style="fill:var(--red)"/>
+          <rect class="ln" style="fill:var(--bg)" x="138" y="92" width="124" height="80"/>
+          <g id="eyes">
+            <circle class="ln" style="fill:var(--bg)" cx="174" cy="128" r="17"/>
+            <circle class="ln" style="fill:var(--bg)" cx="226" cy="128" r="17"/>
+            <circle id="pl" class="dot" cx="174" cy="128" r="7"/>
+            <circle id="pr" class="dot" cx="226" cy="128" r="7"/>
+          </g>
+          <path id="flat" class="ln" d="M186 156h28"/>
+          <path id="smile" class="ln" d="M184 152q16 12 32 0" style="display:none"/>
+        </g>
+      </svg>
+    </button>
+    <div class="tb">
+      <div class="full"><small>Studying</small><b>B.Tech, Electronics and Communication Engineering</b></div>
+      <div><small>College</small><b>SNIST, Hyderabad</b></div>
+      <div><small>Years</small><b>2024 – 2028</b></div>
+      <div><small>CGPA</small><b>8.57 / 10, through year 2</b></div>
+      <div><small>Based in</small><b>Hyderabad, India</b></div>
+      <div><small>Sheet</small><b>1 of 6</b></div>
+      <div><small>Revised</small><b>December 2026</b></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="results">
+  <div class="wrap">
+    <h2>Results</h2>
+    <div class="scroll">
+      <table class="ds stack">
+        <thead><tr><th>Result</th><th>Value</th><th>Where</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://timesofindia.indiatimes.com/education/news/iit-bombay-rosatom-announce-winners-of-atomic-hack-india-2026-team-nucleus-gets-moscow-visit-and-internship-opportunity/articleshow/136839944.cms">Atomic Hack India 2026</a>, ROSATOM and IIT Bombay</td><td class="v">1st place</td><td class="c">Out of 1,600+ registrations, December 2026</td></tr>
+          <tr><td><a href="https://oshw26.fossee.in/results/">FOSSEE Open Source Hardware Hackathon 2026</a>, IIT Bombay</td><td class="v">Top 64 of 378</td><td class="c">Notable Contribution tier, with Raspi RoadSeer</td></tr>
+          <tr><td>On-line fault clearing, ZDOP project</td><td class="v">0.12 s</td><td class="c">Both line ends, no false trips, up to 52% renewables</td></tr>
+          <tr><td>Edge-AI inference, Raspi RoadSeer</td><td class="v">~15 FPS</td><td class="c">INT8 YOLO26n on a Raspberry Pi 5 CPU, no accelerator</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.proj { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink) }
+.proj li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 170px; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--rule); align-items: start }
+.proj svg { width: 72px; height: 72px; color: var(--ink) }
+.proj h3 { font-size: 21px; margin-bottom: 6px }
+.proj h3 a { color: var(--ink); text-decoration: none }
+.proj h3 a:hover { color: var(--red) }
+.proj p { margin: 0 0 8px }
+.proj .stack-list { color: var(--soft); font-size: 14px }
+.proj .side { text-align: right; display: grid; gap: 6px; font-size: 15px }
+.proj .side .when { color: var(--soft) }
+@media (max-width: 700px) {
+  .proj li { grid-template-columns: 52px minmax(0, 1fr); gap: 16px }
+  .proj svg { width: 52px; height: 52px }
+  .proj .side { grid-column: 2; text-align: left; display: flex; gap: 16px; flex-wrap: wrap }
+}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <ul class="proj">
+      <li>
+        <svg viewBox="0 0 72 72" class="dwg" aria-hidden="true"><rect class="ln" x="6" y="14" width="30" height="22"/><path class="ln" d="M36 19l12-6v24l-12-6"/><path class="ln" d="M4 58h22q8 0 10 6h10q2-6 10-6h12"/><path class="red" d="M28 50l8 8 8-8"/></svg>
+        <div>
+          <h3><a href="projects/roadseer.html">Raspi RoadSeer</a></h3>
+          <p>A crowdsourced road-quality monitor: a dashcam and a Raspberry Pi 5 detect potholes and barricades in real time, tag them with GPS and feed a ward-wise map for the municipality.</p>
+          <div class="stack-list">Raspberry Pi 5, YOLO26n, ONNX Runtime, FastAPI, SQLite, React</div>
+        </div>
+        <div class="side"><span class="when">Jan – Mar 2026</span><a href="projects/roadseer.html">Details</a><a href="https://github.com/sannihith-madasu/Raspi-Roadseer">Code</a></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" class="dwg" aria-hidden="true"><path class="ln" d="M8 28h10l14-12v40L18 44H8z"/><path class="ln" d="M42 26q6 10 0 20M50 20q10 16 0 32"/><path class="red" d="M58 14q14 22 0 44"/></svg>
+        <div>
+          <h3><a href="projects/yojana-sathi.html">Yojana Sathi</a></h3>
+          <p>A voice-first assistant that helps rural users who can't read find government welfare schemes, just by describing their situation aloud in any of 22 Indian languages.</p>
+          <div class="stack-list">Next.js, FastAPI, Sarvam AI, Gemini, MongoDB Atlas Vector Search</div>
+        </div>
+        <div class="side"><span class="when">Jun 2026</span><a href="projects/yojana-sathi.html">Details</a><a href="https://github.com/JeevanR15/yojana-sathi">Code</a></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" class="dwg" aria-hidden="true"><path class="ln" d="M4 24h64"/><rect class="ln" x="14" y="16" width="16" height="16"/><circle class="ln" cx="44" cy="24" r="5"/><path class="dash" d="M44 29v13"/><rect class="ln" x="30" y="42" width="34" height="20"/><text x="36" y="57" style="font-size:11px">67N</text><path class="red" d="M30 52h-8V32"/></svg>
+        <div>
+          <h3><a href="projects/zdop.html">ZDOP for a nuclear-anchored 220 kV grid</a></h3>
+          <p>Four-stage zero-sequence directional protection for a 220 kV line fed by a nuclear plant, a gas plant and a wind farm, modelled and tested in REPEAT VISION. Won Atomic Hack India 2026.</p>
+          <div class="stack-list">REPEAT VISION, EMT simulation, Python, power-system protection</div>
+        </div>
+        <div class="side"><span class="when">Dec 2026</span><a href="projects/zdop.html">Details</a><a href="https://github.com/sannihith-madasu/zdop-nuclear-emt">Code</a></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" class="dwg" aria-hidden="true"><rect class="ln" x="10" y="30" width="44" height="34"/><path class="ln" d="M10 30l8-12h44l-8 12M62 18v34l-8 12"/><circle class="ln" cx="32" cy="47" r="6"/><path class="red" d="M22 12q10-10 20 0M26 16q6-6 12 0"/></svg>
+        <div>
+          <h3><a href="projects/securedrop.html">SecureDrop</a></h3>
+          <p>A smart courier drop-box. An ESP32-CAM sleeps until a PIR sensor sees motion, photographs the delivery and sends the owner a Telegram alert, then goes back to sleep.</p>
+          <div class="stack-list">ESP32-CAM, PIR, Embedded C, Telegram Bot API</div>
+        </div>
+        <div class="side"><span class="when">Mar – Jun 2026</span><a href="projects/securedrop.html">Details</a></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 72 72" class="dwg" aria-hidden="true"><path class="ln" d="M4 52h64M4 62h64M12 48v18M28 48v18M44 48v18M60 48v18"/><path class="ln" d="M36 40V12M28 4l8 8 8-8"/><path class="red" d="M46 18q8 6 0 12M52 14q12 10 0 20"/></svg>
+        <div>
+          <h3><a href="projects/zeroderail.html">ZeroDerail</a></h3>
+          <p>A two-unit Arduino system that spots cracks and obstacles on railway track ahead of a train and warns it over a LoRa radio link of about 1.5 km.</p>
+          <div class="stack-list">Arduino, LoRa, embedded systems, mechatronics</div>
+        </div>
+        <div class="side"><span class="when">May 2025</span><a href="projects/zeroderail.html">Details</a><a href="https://github.com/sannihith-madasu/ZeroDerail">Code</a></div>
+      </li>
+    
+    </ul>
+  </div>
+</section>
+
+<style>
+.tl { display: grid; gap: 0; border-top: 1.5px solid var(--ink) }
+.tl > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule) }
+.tl .d { color: var(--soft); font-size: 15px }
+.tl h3 { font-size: 20px; margin-bottom: 4px }
+.tl .role { font-style: italic; margin-bottom: 10px }
+.tl p { margin: 0 0 6px }
+@media (max-width: 700px) { .tl > div { grid-template-columns: minmax(0, 1fr); gap: 6px } }
+</style>
+<section class="sec" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="tl">
+      <div>
+        <div class="d">Jan 2026 – present</div>
+        <div>
+          <h3>Sreenidhi Ascend, Hyderabad</h3>
+          <div class="role">Software Lead since Sep 2026; student intern Jan – Aug 2026</div>
+          <p>Built <a href="projects/roadseer.html">Raspi RoadSeer</a>, an edge-AI pothole detector that runs INT8 YOLO on a Raspberry Pi 5 CPU, and demoed it for the team at the Bharat AI-SoC Student Challenge 2026 and the FOSSEE Hackathon at IIT Bombay.</p>
+        </div>
+      </div>
+      <div>
+        <div class="d">Mar – Jun 2026</div>
+        <div>
+          <h3>VtechX Intelliworks, Hyderabad</h3>
+          <div class="role">Embedded systems and IoT intern</div>
+          <p>Built <a href="projects/securedrop.html">SecureDrop</a>, an ESP32-CAM delivery box that wakes on motion, photographs each drop-off and alerts the owner on Telegram, with firmware written in Embedded C around deep-sleep duty cycling.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leadership">
+  <div class="wrap">
+    <h2>Leadership</h2>
+    <div class="tl">
+      <div>
+        <div class="d">Jul 2025 – Oct 2026</div>
+        <div>
+          <h3>AI Club, SNIST</h3>
+          <div class="role">Technical Lead from Jun 2026; Organizing Lead before that</div>
+          <p>Organized Hack The Matrix, a 3-day track at Technidhi 2026 with 250 participants, and led its Day-0 workshop on predictive analytics and computer vision. Ran ABCD S3, a 4-day hybrid event with workshops and sessions for 150+ attendees.</p>
+        </div>
+      </div>
+      <div>
+        <div class="d">Jan 2026 – present</div>
+        <div>
+          <h3>Hackerabad</h3>
+          <div class="role">Core member</div>
+          <p>Ran Local Hack Week 2026, a week-long hybrid series of build events for Hyderabad's student builder community, modeled on MLH's Global Hack Week.</p>
+        </div>
+      </div>
+      <div>
+        <div class="d">Jan – Mar 2025</div>
+        <div>
+          <h3><a href="https://scrapyard.hackclub.com/hyderabad">Scrapyard Hyderabad</a></h3>
+          <div class="role">Lead organizer</div>
+          <p>Led one of Telangana's largest high-school hackathons, with 70+ participants, run with Hack Club and sponsored by GitHub Education and The Linux Foundation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sk { background: var(--bg); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1.5px solid var(--ink) }
+.sk div { padding: 18px 20px; border-bottom: 1px solid var(--rule) }
+.sk div:nth-child(odd) { border-right: 1px solid var(--rule) }
+.sk div:nth-last-child(-n+2) { border-bottom: 0 }
+.sk h3 { font-size: 16px; margin-bottom: 6px }
+.sk p { margin: 0; color: var(--soft) }
+@media (max-width: 700px) {
+  .sk { grid-template-columns: minmax(0, 1fr) }
+  .sk div:nth-child(odd) { border-right: 0 }
+  .sk div:nth-last-child(2) { border-bottom: 1px solid var(--rule) }
+}
+</style>
+<section class="sec" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk">
+      <div><h3>AI and computer vision</h3><p>YOLO, ONNX Runtime, TensorFlow Lite, OpenCV, RAG and vector search, Gemini, Ollama</p></div>
+      <div><h3>Embedded and IoT</h3><p>ESP32, Arduino, Raspberry Pi, Jetson Nano, LoRa, MQTT, Embedded C, KiCad</p></div>
+      <div><h3>Software</h3><p>Python, C, C++, SQL, FastAPI, Flask, React, Next.js, MongoDB, SQLite, Git, Docker</p></div>
+      <div><h3>Power systems</h3><p>REPEAT VISION, EMT simulation, relay settings and coordination, sequence-network calculations, MATLAB</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li>Email: <a href="mailto:sannihithmadasu@gmail.com">sannihithmadasu@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sannihithmadasu/">linkedin.com/in/sannihithmadasu</a></li>
+        <li>GitHub: <a href="https://github.com/sannihith-madasu">github.com/sannihith-madasu</a></li>
+      </ul>
+    </div>
+    <div class="rev">Revised December 2026</div>
+  </div>
+</footer>
+
+<script src="label-cells.js"></script>
+<script src="robot.js"></script>
+</body>
+</html>
