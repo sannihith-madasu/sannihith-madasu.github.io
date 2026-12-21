@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecureDrop | Sannihith Madasu</title>
+<meta name="claude:search" content="Project page about a battery-powered smart courier drop-box built on an ESP32-CAM. It shows the sleep, wake, capture and alert cycle as a chain of blocks, styled like an engineering drawing sheet.">
+<meta name="description" content="A smart courier drop-box. An ESP32-CAM sleeps until a PIR sensor sees motion, photographs the delivery, sends the owner a Telegram alert and goes back to sleep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="../index.html">Sannihith Madasu</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#leadership">Leadership</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ph">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <div>
+      <div>
+        <h1>SecureDrop</h1>
+        <p class="lead">A smart courier drop-box. An ESP32-CAM sleeps until a PIR sensor sees motion, photographs the delivery, sends the owner a Telegram alert and goes back to sleep.</p>
+        
+      </div>
+      <div class="tb"><div><small>Built at</small><b>VtechX Intelliworks</b></div><div><small>When</small><b>Mar – Jun 2026</b></div><div><small>Role</small><b>Embedded systems and IoT intern</b></div><div><small>Power</small><b>Battery, deep-sleep duty cycle</b></div><div><small>Stack</small><b>ESP32-CAM, PIR, Embedded C, Telegram Bot API</b></div><div><small>Sheet</small><b>5 of 6</b></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="fig">
+  <div class="paper"><ol class="chain loop"><li><b>Sleep</b><span>ESP32-CAM in deep sleep</span></li><li><b>Wake</b><span>PIR sees motion</span></li><li><b>Capture</b><span>Proof-of-delivery photo</span></li><li><b>Reconnect</b><span>Wi-Fi</span></li><li><b>Alert</b><span>Photo to the owner on Telegram</span></li><li><b>Back to sleep</b><span>Until the next motion</span></li></ol></div>
+  <figcaption>One delivery, one cycle. The last block returns to the first.</figcaption>
+</figure>
+
+<main class="body">
+<section class="sec"><div class="wrap"><h2>The idea</h2><p>Parcels left at the door go missing, and the owner rarely knows when one arrived. SecureDrop is a drop-box with its own camera: it records every delivery and tells the owner straight away.</p></div></section>
+<section class="sec"><div class="wrap"><h2>How it works</h2><ul><li>An ESP32-CAM spends almost all of its time in deep sleep, so the box can run on a battery.</li><li>A PIR motion sensor wakes it when someone approaches.</li><li>It captures a proof-of-delivery photo, reconnects to Wi-Fi and sends the photo to the owner through the Telegram Bot API, then goes back to sleep.</li><li>The firmware is written in Embedded C around this wake, capture, reconnect and alert cycle, with PIR-gated duty cycling to keep the idle current low.</li></ul></div></section>
+<!-- Add here: a photo of the box and the ESP32-CAM, a screenshot of a Telegram alert, and any measured numbers (sleep current, battery life, wake-to-alert time). -->
+
+  <div class="wrap"><nav class="pager" aria-label="Other projects"><a href="zdop.html"><small>Previous sheet</small><b>ZDOP for a nuclear-anchored 220 kV grid</b></a><a class="nx" href="zeroderail.html"><small>Next sheet</small><b>ZeroDerail</b></a></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li>Email: <a href="mailto:sannihithmadasu@gmail.com">sannihithmadasu@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sannihithmadasu/">linkedin.com/in/sannihithmadasu</a></li>
+        <li>GitHub: <a href="https://github.com/sannihith-madasu">github.com/sannihith-madasu</a></li>
+      </ul>
+    </div>
+    <div class="rev">Revised December 2026</div>
+  </div>
+</footer>
+
+<script src="../label-cells.js"></script>
+</body>
+</html>
