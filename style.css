@@ -1,0 +1,152 @@
+/* Sannihith Madasu — portfolio
+   Idea: every page is a sheet from an engineering drawing set.
+   Light theme = whiteprint (white paper, blue ink). Dark theme = blueprint.
+   One accent: the reviewer's red pen, used for links and marks. */
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f9fbff, #0e2a66);
+  --ink: light-dark(#11327f, #eaf0ff);
+  --soft: light-dark(#4a609a, #aec0ea);
+  --rule: light-dark(#c5d0ed, #3257a0);
+  --grid: light-dark(#e8edfa, #15357a);
+  --panel: light-dark(#eff3fc, #0b245a);
+  --red: light-dark(#c8321f, #ff8b78);
+  --wrap: 1180px;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 72px }
+body { margin: 0; background-color: var(--bg); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); font: 16px/1.6 "B612", "Segoe UI", system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3 { line-height: 1.1; margin: 0; font-weight: 700 }
+p { margin: 0 0 1em; max-width: 68ch }
+a { color: var(--red); text-underline-offset: 3px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
+.num, code { font-family: "B612 Mono", ui-monospace, monospace }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px }
+.scroll { overflow-x: auto }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--rule) }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap }
+.top .me { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto }
+.top nav { display: flex; gap: 4px 20px; flex-wrap: wrap }
+.top nav a { color: var(--ink); text-decoration: none; padding: 8px 0 }
+.top nav a:hover { color: var(--red) }
+
+/* Section heading: title, then a thin rule that runs to the edge */
+.sec { padding: 64px 0 8px }
+.sec > .wrap > h2 { font-size: 26px; display: flex; align-items: center; gap: 16px; margin-bottom: 28px }
+.sec > .wrap > h2::after { content: ""; flex: 1; height: 1px; background: var(--rule) }
+
+/* Buttons: square corners, like boxes on a drawing */
+.btns { display: flex; flex-wrap: wrap; gap: 10px }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 700 }
+.btn.main { background: var(--ink); color: var(--bg) }
+.btn:hover { border-color: var(--red); text-decoration: none }
+.btn.main:hover { background: var(--red); border-color: var(--red) }
+
+/* Title block (bottom-right box of an engineering drawing) */
+.tb { background: var(--bg); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1.5px solid var(--ink); font-size: 14px }
+.tb div { padding: 8px 10px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink) }
+.tb div:nth-child(3n) { border-right: 0 }
+.tb div:nth-last-child(-n+3) { border-bottom: 0 }
+.tb small { display: block; color: var(--soft); font-size: 13px; line-height: 1.3 }
+.tb b { display: block; line-height: 1.35 }
+.tb .wide { grid-column: span 2 }
+
+/* Drawings */
+svg.dwg { width: 100%; height: auto; display: block; color: var(--ink) }
+svg.dwg .ln { fill: none; stroke: currentColor; stroke-width: 2 }
+svg.dwg .thin { fill: none; stroke: currentColor; stroke-width: 1.2 }
+svg.dwg .dash { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 5 4 }
+svg.dwg .red { stroke: var(--red); fill: none; stroke-width: 2 }
+svg.dwg .dot { fill: currentColor }
+svg.dwg text { fill: currentColor; font-family: "B612", sans-serif; font-size: 13px }
+svg.dwg text.t { font-weight: 700; font-size: 14px }
+svg.dwg text.s { fill: var(--soft); font-size: 12px }
+svg.dwg text.r { fill: var(--red) }
+.paper { background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 20px 20px; border: 1.5px solid var(--ink) }
+
+/* Datasheet-style table */
+table.ds { width: 100%; border-collapse: collapse; border: 1.5px solid var(--ink); background: var(--bg) }
+.ds th { text-align: left; font-size: 14px; background: var(--ink); color: var(--bg); padding: 10px 14px }
+.ds td { padding: 14px; border-top: 1px solid var(--rule); vertical-align: top }
+.ds td.v { font-family: "B612 Mono", monospace; font-weight: 700; font-size: 20px; white-space: nowrap; color: var(--ink) }
+.ds td.c { color: var(--soft) }
+
+/* Step chain (block diagrams for pipelines) */
+.chain { display: flex; flex-wrap: wrap; gap: 0; list-style: none; padding: 0; margin: 0 }
+.chain li { flex: 1 1 150px; position: relative; padding: 14px 16px 14px 14px; border: 1.5px solid var(--ink); margin: 0 18px 14px 0; background: var(--bg) }
+.chain li::after { content: ""; position: absolute; right: -19px; top: 50%; width: 18px; border-top: 1.5px solid var(--ink) }
+.chain li:last-child::after { display: none }
+.chain b { display: block }
+.chain span { color: var(--soft); font-size: 14px; line-height: 1.4; display: block; margin-top: 4px }
+.chain.loop li:last-child { border-color: var(--red) }
+
+/* Footer */
+.foot { margin-top: 80px; border-top: 1.5px solid var(--ink); padding: 40px 0 48px }
+.foot .wrap { display: grid; gap: 24px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) }
+.foot h2 { font-size: 26px; margin-bottom: 12px }
+.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px }
+.foot .rev { color: var(--soft); font-size: 14px; align-self: end; text-align: right }
+@media (max-width: 700px) { .foot .wrap { grid-template-columns: minmax(0, 1fr) } .foot .rev { text-align: left } }
+
+@media (max-width: 600px) {
+  table { font-size: 14px }
+  .stack thead { display: none }
+  .stack tr { display: grid; padding-block: 10px; border-top: 1px solid var(--rule) }
+  .stack td { display: flow-root; border: 0; padding: 3px 14px; padding-inline-start: 124px; text-align: start }
+  .stack td::before { content: attr(data-l); float: inline-start; width: 104px; margin-inline-start: -110px; white-space: normal; color: var(--soft); font-size: 13px; font-weight: 400; font-family: "B612", sans-serif }
+  .stack td:empty { display: none }
+  .ds td.v { font-size: 18px; white-space: normal }
+}
+
+/* Project pages */
+.ph { padding: 40px 0 8px }
+.ph .back { display: inline-block; margin-bottom: 20px; padding: 10px 0 }
+.ph .wrap > div { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: start }
+.ph h1 { font-size: clamp(32px, 5vw, 50px); letter-spacing: -0.4px; margin-bottom: 18px }
+.ph p.lead { font-size: 18px }
+.ph .btns { margin-top: 8px }
+.ph .tb { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.ph .tb div:nth-child(3n) { border-right: 1px solid var(--ink) }
+.ph .tb div:nth-child(2n) { border-right: 0 }
+.ph .tb div:nth-last-child(-n+3) { border-bottom: 1px solid var(--ink) }
+.ph .tb div:nth-last-child(-n+2) { border-bottom: 0 }
+@media (max-width: 900px) { .ph .wrap > div { grid-template-columns: minmax(0, 1fr); gap: 28px } }
+.fig { margin: 40px auto 0; max-width: var(--wrap); padding: 0 20px }
+.fig .paper { padding: 20px; overflow-x: auto }
+@media (max-width: 700px) { .fig .paper svg.wide { min-width: 680px } }
+.fig figcaption { color: var(--soft); font-size: 14px; margin-top: 10px }
+.body h3 { font-size: 18px; margin: 24px 0 8px }
+.body ul { padding-left: 20px; max-width: 72ch; margin: 0 0 1em }
+.body li { margin-bottom: 8px }
+.body .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px }
+@media (max-width: 800px) { .body .two { grid-template-columns: minmax(0, 1fr); gap: 0 } }
+table.ds td.n { font-family: "B612 Mono", monospace }
+
+/* Horizontal bars: time to clear a fault */
+.bars { display: grid; gap: 14px; max-width: 900px }
+.bar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 64px; gap: 16px; align-items: center }
+.bar .track { height: 26px; border: 1.5px solid var(--ink) }
+.bar .fill { height: 100%; background: var(--ink) }
+.bar .fill.bad { background: var(--red) }
+.bar .val { font-family: "B612 Mono", monospace; font-weight: 700; font-size: 15px; white-space: nowrap }
+@media (max-width: 700px) { .bar { grid-template-columns: minmax(0, 1fr) 60px; gap: 6px 12px } .bar > div:first-child { grid-column: 1 / -1 } }
+
+/* Next/previous sheet */
+.pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1.5px solid var(--ink); margin-top: 64px; padding-top: 20px }
+.pager a { display: grid; padding: 6px 0; text-decoration: none }
+.pager small { color: var(--soft) }
+.pager b { color: var(--ink) }
+.pager a:hover b { color: var(--red) }
+.pager .nx { text-align: right; margin-left: auto }
+@media (max-width: 600px) { .top { position: static } .top .wrap { gap: 4px 24px; padding-block: 8px } }
+
+/* Solid fills so boxes sit on top of the grid paper */
+.foot { background: var(--bg) }
+.pager { background: transparent }
