@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZDOP for a nuclear-anchored 220 kV grid | Sannihith Madasu</title>
+<meta name="claude:search" content="Project page about earth-fault protection for a 220 kV line in a grid with nuclear, gas and wind power. It shows a single-line diagram, the relay settings, fault test results and a bar chart of fault clearing times, laid out like an engineering drawing sheet.">
+<meta name="description" content="Four-stage zero-sequence directional protection for a 220 kV line fed by a nuclear plant, a gas plant and a wind farm, built and tested in ROSATOM's REPEAT VISION. It won Atomic Hack India 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="../index.html">Sannihith Madasu</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#leadership">Leadership</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ph">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <div>
+      <div>
+        <h1>ZDOP for a nuclear-anchored 220 kV grid</h1>
+        <p class="lead">Four-stage zero-sequence directional protection for a 220 kV line fed by a nuclear plant, a gas plant and a wind farm, built and tested in ROSATOM's REPEAT VISION. It won Atomic Hack India 2026.</p>
+        <div class="btns"><a class="btn main" href="https://github.com/sannihith-madasu/zdop-nuclear-emt">Code and models</a><a class="btn" href="https://timesofindia.indiatimes.com/education/news/iit-bombay-rosatom-announce-winners-of-atomic-hack-india-2026-team-nucleus-gets-moscow-visit-and-internship-opportunity/articleshow/136839944.cms">Times of India coverage</a></div>
+      </div>
+      <div class="tb"><div><small>Event</small><b>Atomic Hack India 2026, IIT Bombay</b></div><div><small>When</small><b>Dec 2026</b></div><div><small>Result</small><b>1st of 1,600+ registrations</b></div><div><small>Team</small><b>Team Nucleus, 3 people</b></div><div><small>Tools</small><b>REPEAT VISION, Python</b></div><div><small>Sheet</small><b>4 of 6</b></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="fig">
+  <div class="paper"><svg class="dwg wide" viewBox="0 0 900 290" role="img" aria-label="Single-line diagram: a nuclear plant on bus A, a 90 km protected line with relays A and B, and bus B feeding a gas plant, a load line and a 40 km line to a wind farm on bus C. A fault K2 is marked 30 km from bus A.">
+<circle class="ln" cx="50" cy="150" r="18"/><path class="ln" d="M40 150q5-9 10 0t10 0"/>
+<path class="ln" d="M68 150h18"/><circle class="ln" cx="100" cy="150" r="14"/><circle class="ln" cx="120" cy="150" r="14"/>
+<path class="ln" d="M134 150h46"/>
+<text class="t" x="14" y="244">Nuclear ASMM</text><text class="s" x="14" y="262">6 × RITM-200N, 330 MW</text>
+<path class="ln" d="M180 90v120" style="stroke-width:5"/><text class="s" x="164" y="230">Bus A</text>
+<path class="ln" d="M180 150h20"/><rect class="ln" x="200" y="140" width="20" height="20"/>
+<path class="ln" d="M220 150h420"/>
+<circle class="ln" cx="240" cy="150" r="7"/><path class="dash" d="M240 157v33"/>
+<rect class="ln" x="215" y="190" width="62" height="28"/><text x="225" y="209">67N A</text>
+<path class="red" d="M215 204h-10v-44"/>
+<text x="400" y="138">Protected line, 90 km</text>
+<path class="red" d="M362 150l-8 14h12l-8 16"/><text class="r" x="372" y="182">K2, 30 km from A</text>
+<circle class="ln" cx="615" cy="150" r="7"/><path class="dash" d="M615 157v33"/>
+<rect class="ln" x="600" y="190" width="62" height="28"/><text x="610" y="209">67N B</text>
+<rect class="ln" x="640" y="140" width="20" height="20"/><path class="red" d="M650 190v-30"/>
+<path class="ln" d="M660 150h40"/>
+<path class="ln" d="M700 60v180" style="stroke-width:5"/><text class="s" x="684" y="260">Bus B</text>
+<path class="ln" d="M700 84h46"/><circle class="ln" cx="760" cy="84" r="14"/><circle class="ln" cx="780" cy="84" r="14"/>
+<path class="ln" d="M794 84h18"/><circle class="ln" cx="830" cy="84" r="18"/><path class="ln" d="M820 84q5-9 10 0t10 0"/>
+<text class="s" x="740" y="122">Gas CCGT, 400 MW</text>
+<path class="ln" d="M700 150h140"/><path class="ln" d="M840 140l20 10-20 10z"/>
+<text class="s" x="712" y="170">Load via 30 km line</text>
+<path class="ln" d="M700 212h86"/><text class="s" x="716" y="204">40 km</text>
+<path class="ln" d="M786 194v36" style="stroke-width:4"/><text class="s" x="770" y="186">Bus C</text>
+<path class="ln" d="M786 212h14"/><circle class="ln" cx="814" cy="212" r="14"/><circle class="ln" cx="834" cy="212" r="14"/>
+<path class="ln" d="M848 212h14"/><circle class="ln" cx="876" cy="212" r="12"/>
+<path class="ln" d="M876 212v-9M876 212l8 5M876 212l-8 5"/>
+<text class="s" x="896" y="250" text-anchor="end">Wind farm, 150 MW</text>
+<circle class="dot" cx="180" cy="150" r="3.5"/><circle class="dot" cx="700" cy="150" r="3.5"/><circle class="dot" cx="700" cy="84" r="3.5"/><circle class="dot" cx="700" cy="212" r="3.5"/>
+</svg></div>
+  <figcaption>Single-line diagram of the final grid. Relays A and B protect the 90 km line; K2 is the on-line test fault.</figcaption>
+</figure>
+
+<main class="body">
+<section class="sec"><div class="wrap"><h2>The brief</h2><p>Atomic Hack India 2026 was run by IIT Bombay's GESH hub with ROSATOM's JSC ETC GET and Corporate Academy. The problem was to protect one 220 kV transmission line in a grid anchored by a nuclear plant, using zero-sequence directional overcurrent protection (ZDOP, ANSI 67N) modelled in ROSATOM's REPEAT VISION platform. The model had to:</p><ul><li>build a grid with a nuclear source, at least one other conventional source, a renewable source and loads;</li><li>protect the line with a four-stage ZDOP scheme using permissive and blocking directional elements;</li><li>trip for faults on its own line and stay quiet for faults anywhere else;</li><li>keep working under high renewable output, when fault currents are low.</li></ul></div></section>
+<section class="sec"><div class="wrap"><h2>What I built</h2><div class="two"><div><h3>The grid</h3><ul><li><b>Nuclear plant:</b> a small modular plant of six RITM-200N units (330 MW), each a generator with its own Yn/Δ step-up transformer.</li><li><b>Gas plant:</b> a 400 MW combined-cycle plant at bus B, replacing the demo's ideal source.</li><li><b>Wind farm:</b> 150 MW of full-converter turbines on a new bus C, modelled as current sources as IEC 60909-0 treats them.</li><li><b>Lines:</b> realistic three-phase lines with X0 = 3·X1, instead of the demo's X0 = X1. This roughly halved the earth-fault current seen at the far end of the line.</li></ul></div><div><h3>The checks</h3><ul><li>REPEAT VISION's transformer block gave about a quarter of the expected zero-sequence impedance. I replaced it with explicit reactors and matched a hand calculation to within 1.3%.</li><li>I wrote a Python sequence-network calculator for the fault studies. It agrees with the EMT simulations to within 2–6%, on the safe side.</li><li>The load current reached 113% of the demo's 600/5 CTs, so I moved both relays to 1000/5.</li><li>Every model change went into a new numbered version (v1 to v8), so any result can be traced to its model.</li></ul></div></div></div></section>
+<section class="sec"><div class="wrap"><h2>Relay settings</h2><p>Settings follow the Russian PUE (electrical installation code) rules for stepped earth-fault protection: stage I is detuned 1.2× above the largest external fault, later stages coordinate with the next line or meet a sensitivity factor of at least 1.5. They were checked across four operating modes, from all units running to half the nuclear plant and one gas unit.</p><div class="scroll"><table class="ds"><thead><tr><th>Stage</th><th>Delay</th><th>Relay A</th><th>Relay B</th></tr></thead><tbody><tr><td>I</td><td class="n">0.10 s</td><td class="n">4.85 A</td><td class="n">5.46 A</td></tr><tr><td>II</td><td class="n">0.75 s</td><td class="n">2.25 A</td><td class="n">1.95 A</td></tr><tr><td>III</td><td class="n">1.05 s</td><td class="n">1.50 A</td><td class="n">1.45 A</td></tr><tr><td>IV</td><td class="n">1.35 s</td><td class="n">0.65 A</td><td class="n">0.60 A</td></tr></tbody></table></div><p style="margin-top:10px;color:var(--soft);font-size:14px">Secondary amps on 1000/5 CTs.</p></div></section>
+<section class="sec"><div class="wrap"><h2>Fault tests</h2><div class="scroll"><table class="ds stack"><thead><tr><th>Fault</th><th>Where</th><th>What happened</th></tr></thead><tbody><tr><td>K1, two phases to earth</td><td>Bus A, behind relay A</td><td>No trip. Relay A blocked as reverse; relay B stayed below stage I.</td></tr><tr><td>K2, one phase to earth</td><td>On the line, 30 km from A</td><td>Both ends tripped on stage I: A at 0.106 s, B at 0.114 s.</td></tr><tr><td>K3, two phases to earth</td><td>Beyond bus B, on the load line</td><td>No trip. Relay B blocked; relay A's backup stage started and reset.</td></tr><tr><td>K4, one phase to earth</td><td>Middle of the B–C line</td><td>No trip at either end.</td></tr></tbody></table></div><p style="margin-top:16px">With the demo's original settings, relay B tripped for K1, a fault outside its line. That over-trip was the reason the settings had to be recalculated for the new grid.</p></div></section>
+<section class="sec"><div class="wrap"><h2>Low fault current at 52% renewables</h2><p>For the last requirement I switched the gas plant off, ran half the nuclear plant and kept the wind farm at 150 MW, so renewables supplied 52% of the power. The fault level at bus B fell by 73%. Relay B could no longer trip instantly, and relay A's stage II started picking up on faults outside its line.</p><p>The fix was a second settings group that the relays switch to when the gas plant's breakers are open, a feature digital ZDOP relays already have. With it, both ends trip instantly again and the external faults stay quiet.</p><div class="bars"><div class="bar"><div>Normal grid</div><div class="track"><div class="fill" style="width:14.2%"></div></div><div class="val">0.11 s</div></div><div class="bar"><div>52% renewables, normal settings</div><div class="track"><div class="fill bad" style="width:94.8%"></div></div><div class="val">0.76 s</div></div><div class="bar"><div>52% renewables, settings group 2</div><div class="track"><div class="fill" style="width:14.6%"></div></div><div class="val">0.12 s</div></div></div><p style="margin-top:14px;color:var(--soft);font-size:14px">Time from fault K2 until the slower line end trips.</p></div></section>
+<section class="sec"><div class="wrap"><h2>My part</h2><p>Our team, Team Nucleus, had three people. I built and ran the REPEAT VISION models and the settings calculations; my teammates led the report and the presentation. We placed first out of 1,600+ registrations.</p></div></section>
+
+  <div class="wrap"><nav class="pager" aria-label="Other projects"><a href="yojana-sathi.html"><small>Previous sheet</small><b>Yojana Sathi</b></a><a class="nx" href="securedrop.html"><small>Next sheet</small><b>SecureDrop</b></a></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li>Email: <a href="mailto:sannihithmadasu@gmail.com">sannihithmadasu@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sannihithmadasu/">linkedin.com/in/sannihithmadasu</a></li>
+        <li>GitHub: <a href="https://github.com/sannihith-madasu">github.com/sannihith-madasu</a></li>
+      </ul>
+    </div>
+    <div class="rev">Revised December 2026</div>
+  </div>
+</footer>
+
+<script src="../label-cells.js"></script>
+</body>
+</html>
