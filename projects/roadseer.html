@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raspi RoadSeer | Sannihith Madasu</title>
+<meta name="claude:search" content="Project page about an edge-AI road survey system that finds potholes from dashcam video on a Raspberry Pi 5. It shows the processing pipeline as a chain of blocks and lists what runs in the vehicle and on the server, styled like an engineering drawing sheet.">
+<meta name="description" content="A crowdsourced road-quality monitor. A dashcam and a Raspberry Pi 5 detect potholes and barricades in real time, tag them with GPS and feed a ward-wise map for the municipality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="../index.html">Sannihith Madasu</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#leadership">Leadership</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ph">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <div>
+      <div>
+        <h1>Raspi RoadSeer</h1>
+        <p class="lead">A crowdsourced road-quality monitor. A dashcam and a Raspberry Pi 5 detect potholes and barricades in real time, tag them with GPS and feed a ward-wise map for the municipality.</p>
+        <div class="btns"><a class="btn main" href="https://github.com/sannihith-madasu/Raspi-Roadseer">Code</a></div>
+      </div>
+      <div class="tb"><div><small>Built at</small><b>Sreenidhi Ascend</b></div><div><small>When</small><b>Jan – Mar 2026</b></div><div><small>Speed</small><b>~15 FPS on the Pi 5 CPU</b></div><div><small>Recognition</small><b>FOSSEE OSHW 2026, top 64 of 378</b></div><div><small>Stack</small><b>Pi 5, YOLO26n, ONNX Runtime, FastAPI, React</b></div><div><small>Sheet</small><b>2 of 6</b></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="fig">
+  <div class="paper"><ol class="chain"><li><b>Dashcam</b><span>Road video from the vehicle</span></li><li><b>Detect on Pi 5</b><span>INT8 YOLO26n via ONNX Runtime, ~15 FPS</span></li><li><b>Tag and score</b><span>Phone GPS over Wi-Fi; severity from area</span></li><li><b>Log offline</b><span>Local CSV on the Pi</span></li><li><b>Upload in batches</b><span>FastAPI + SQLite, Haversine merge</span></li><li><b>Map and report</b><span>React dashboard, ward-wise reports</span></li></ol></div>
+  <figcaption>From camera frame to municipal report.</figcaption>
+</figure>
+
+<main class="body">
+<section class="sec"><div class="wrap"><h2>The idea</h2><p>Most potholes are fixed only after someone reports them. RoadSeer turns any vehicle with a dashcam into a road surveyor: a Raspberry Pi 5 in the car watches the road, logs every pothole and barricade it sees with a GPS position, and the results build up into a map a municipality can act on, ward by ward.</p></div></section>
+<section class="sec"><div class="wrap"><h2>What it does</h2><div class="two"><div><h3>In the vehicle</h3><ul><li>Runs an INT8-quantized YOLO26n model through ONNX Runtime at about 15 frames per second on the Pi 5's CPU, with no accelerator.</li><li>Detects potholes and barricades in dashcam footage in real time.</li><li>Tags each detection with GPS from a smartphone over Wi-Fi and scores its severity from the detected area.</li><li>Works offline first: detections go to a local CSV log and upload in batches when a connection is available.</li></ul></div><div><h3>On the server</h3><ul><li>A FastAPI and SQLite backend receives the batches.</li><li>Haversine distance merges repeat sightings of the same pothole from different trips.</li><li>A React dashboard shows severity-coded markers on a map, analytics charts and ward-wise reports for the municipality.</li></ul></div></div></div></section>
+<section class="sec"><div class="wrap"><h2>Recognition</h2><ul><li>Notable Contribution at the <a href="https://oshw26.fossee.in/results/">FOSSEE Open Source Hardware Hackathon 2026</a>, IIT Bombay: the top 64 of 378 participants.</li><li>Represented Sreenidhi Ascend at the Bharat AI-SoC Student Challenge 2026.</li></ul></div></section>
+<!-- Add here: photos of the Pi and camera mounted in a vehicle, a frame with detections drawn on it, and a screenshot of the dashboard map. -->
+
+  <div class="wrap"><nav class="pager" aria-label="Other projects"><a class="nx" href="yojana-sathi.html"><small>Next sheet</small><b>Yojana Sathi</b></a></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li>Email: <a href="mailto:sannihithmadasu@gmail.com">sannihithmadasu@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sannihithmadasu/">linkedin.com/in/sannihithmadasu</a></li>
+        <li>GitHub: <a href="https://github.com/sannihith-madasu">github.com/sannihith-madasu</a></li>
+      </ul>
+    </div>
+    <div class="rev">Revised December 2026</div>
+  </div>
+</footer>
+
+<script src="../label-cells.js"></script>
+</body>
+</html>
