@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yojana Sathi | Sannihith Madasu</title>
+<meta name="claude:search" content="Project page about a voice-first assistant that matches rural users to Indian government welfare schemes by speech. It shows the speech-to-answer pipeline as a chain of blocks, styled like an engineering drawing sheet.">
+<meta name="description" content="A voice-first AI assistant that helps rural users who can't read discover welfare schemes, just by describing their situation aloud in any of 22 Indian languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="me" href="../index.html">Sannihith Madasu</a>
+    <nav>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#leadership">Leadership</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../resume.pdf">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<section class="ph">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <div>
+      <div>
+        <h1>Yojana Sathi</h1>
+        <p class="lead">A voice-first AI assistant that helps rural users who can't read discover welfare schemes, just by describing their situation aloud in any of 22 Indian languages.</p>
+        <div class="btns"><a class="btn main" href="https://github.com/JeevanR15/yojana-sathi">Code</a></div>
+      </div>
+      <div class="tb"><div><small>Built</small><b>Co-built in a team</b></div><div><small>When</small><b>Jun 2026</b></div><div><small>For</small><b>Rural users who can't read</b></div><div><small>Languages</small><b>22 Indian languages</b></div><div><small>Stack</small><b>Next.js, FastAPI, Sarvam AI, Gemini, MongoDB Atlas</b></div><div><small>Sheet</small><b>3 of 6</b></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="fig">
+  <div class="paper"><ol class="chain"><li><b>Speak</b><span>Any of 22 Indian languages</span></li><li><b>Transcribe</b><span>Sarvam AI speech-to-text</span></li><li><b>Build a profile</b><span>Gemini 2.0 Flash</span></li><li><b>Embed</b><span>768-dimension vectors</span></li><li><b>Match</b><span>MongoDB Atlas Vector Search</span></li><li><b>Speak back</b><span>Sarvam AI text-to-speech</span></li></ol></div>
+  <figcaption>From a spoken description to a spoken list of schemes.</figcaption>
+</figure>
+
+<main class="body">
+<section class="sec"><div class="wrap"><h2>The idea</h2><p>India has hundreds of welfare schemes, but finding the right one means reading long eligibility rules. Yojana Sathi lets someone who can't read simply speak about their situation in their own language and hear back the schemes they qualify for.</p></div></section>
+<section class="sec"><div class="wrap"><h2>How it works</h2><ul><li>Speech in any of 22 Indian languages is transcribed with Sarvam AI's speech-to-text.</li><li>Gemini 2.0 Flash turns what the person said into a structured profile.</li><li>The profile is embedded as a 768-dimension vector and matched against scheme descriptions with MongoDB Atlas Vector Search, so matches work on meaning rather than shared keywords.</li><li>The matching schemes are read back aloud with Sarvam AI's text-to-speech.</li><li>The front end is built in Next.js and the backend in FastAPI.</li></ul></div></section>
+<!-- Add here: a screenshot of the app, and a short demo video or GIF of a spoken query. -->
+
+  <div class="wrap"><nav class="pager" aria-label="Other projects"><a href="roadseer.html"><small>Previous sheet</small><b>Raspi RoadSeer</b></a><a class="nx" href="zdop.html"><small>Next sheet</small><b>ZDOP for a nuclear-anchored 220 kV grid</b></a></nav></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <ul>
+        <li>Email: <a href="mailto:sannihithmadasu@gmail.com">sannihithmadasu@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/sannihithmadasu/">linkedin.com/in/sannihithmadasu</a></li>
+        <li>GitHub: <a href="https://github.com/sannihith-madasu">github.com/sannihith-madasu</a></li>
+      </ul>
+    </div>
+    <div class="rev">Revised December 2026</div>
+  </div>
+</footer>
+
+<script src="../label-cells.js"></script>
+</body>
+</html>
